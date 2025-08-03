@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rural Internet Connectivity Map</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Map -->
+<div id="map"></div>
+
+<!-- Control Panel -->
+<div class="control-panel">
+  <h2>📡 Rural Internet Map</h2>
+  <p class="tagline">Visualizing areas with weak or no internet to support digital inclusion.</p>
+
+  <h3>Filter by Status</h3>
+  <div class="filters">
+    <button class="filter-btn active" data-status="Good">✅ Good</button>
+    <button class="filter-btn active" data-status="Weak">⚠️ Weak</button>
+    <button class="filter-btn active" data-status="No Internet">❌ No Internet</button>
+  </div>
+
+  <!-- Internet Report Form -->
+  <h3>📬 Submit Internet Report</h3>
+  <form id="internetForm">
+    <input type="text" name="village" placeholder="Village Name" required>
+    <select name="status" required>
+      <option value="">Select Internet Status</option>
+      <option value="Good">✅ Good</option>
+      <option value="Weak">⚠️ Weak</option>
+      <option value="No Internet">❌ No Internet</option>
+    </select>
+    <textarea name="comments" placeholder="Optional comments..."></textarea>
+    <button type="submit">Submit</button>
+  </form>
+  <div id="formMsg"></div>
+
+  <!-- About -->
+  <div class="info">
+    <h4>About</h4>
+    <p>This prototype highlights rural connectivity gaps. 
+    Useful for students, ISPs, and authorities to plan improvements.</p>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<!-- ✅ PapaParse: use CDN OR use your local file (uncomment one of these) -->
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<!-- <script src="papaparse.min.js"></script> -->
+
+<!-- Your Script -->
+<script src="scrip.js"></script>
+
+</body>
+</html>
